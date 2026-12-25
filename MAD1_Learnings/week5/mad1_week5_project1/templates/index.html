@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IITM MAD 1 - Week 5 Mini Project 1</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; }
+        .box { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        input, button { padding: 8px; margin: 5px 0; }
+        .btn-del { color: red; text-decoration: none; font-weight: bold; }
+        .btn-edit { color: green; text-decoration: none; font-weight: bold; margin-right: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎓 Student Gradebook (MVC + CRUD Demo)</h1>
+
+    <!-- ==================== 1. CREATE FORM (POST Request) ==================== -->
+    <div class="box">
+        <h3>➕ नया छात्र जोड़ें (CREATE)</h3>
+        <!-- action="/add" का मतलब: Submit दबाते ही डेटा @app.route('/add') के पास जाएगा -->
+        <!-- method="POST" का मतलब: डेटा छिपाकर सर्वर पर सेव करने के लिए भेजना है -->
+        <form action="/add" method="POST">
+            <input type="text" name="student_name" placeholder="छात्र का नाम" required>
+            <input type="text" name="course_name" placeholder="कोर्स (जैसे MAD 1)" required>
+            <input type="number" name="marks" placeholder="नंबर (Marks)" required>
+            <button type="submit">Save Student</button>
+        </form>
+    </div>
+
+    <!-- ==================== 2. READ TABLE (View / Presentation Filter) ==================== -->
+    <div class="box">
+        <h3>📋 सभी छात्रों की लिस्ट (READ)</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>नाम (Name)</th>
+                <th>कोर्स (Course)</th>
+                <th>नंबर (Marks)</th>
+                <th>एक्शन (Update / Delete)</th>
+            </tr>
+            <!-- Jinja2 लूप: Python से आई 'students' लिस्ट के हर छात्र के लिए एक लाइन बनाना -->
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.course }}</td>
+                <td>{{ s.marks }}</td>
+                <td>
+                    <!-- Edit लिंक: यूजर को /edit/1 वाले दरवाज़े पर ले जाएगा -->
+                    <a href="/edit/{{ s.id }}" class="btn-edit">✏️ Edit</a>
+                    
+                    <!-- Delete लिंक: यूजर को /delete/1 वाले दरवाज़े पर ले जाएगा -->
+                    <a href="/delete/{{ s.id }}" class="btn-del">🗑️ Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- ==================== 3. API DEMO LINK ==================== -->
+    <div class="box">
+        <h3>🔌 API टेस्ट करें (Raw JSON Data)</h3>
+        <p>अगर कोई Mobile App यही डेटा मांगे तो उसे HTML नहीं, ऐसा कच्चा डेटा दिखेगा: 
+           <a href="/api/students" target="_blank"><b>यहाँ क्लिक करें (/api/students)</b></a>
+        </p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f7f6; }
+        .box { background: white; padding: 20px; border-radius: 8px; max-width: 400px; }
+        input, button { display: block; width: 95%; padding: 8px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <h2>✏️ छात्र का डेटा बदलें (UPDATE)</h2>
+        <!-- फॉर्म सबमिट होने पर डेटा /update/1 पर POST होगा -->
+        <form action="/update/{{ student.id }}" method="POST">
+            <label>नाम:</label>
+            <!-- value="..." में पहले से पुराना नाम भरा हुआ दिखेगा -->
+            <input type="text" name="student_name" value="{{ student.name }}" required>
+            
+            <label>कोर्स:</label>
+            <input type="text" name="course_name" value="{{ student.course }}" required>
+            
+            <label>नंबर:</label>
+            <input type="number" name="marks" value="{{ student.marks }}" required>
+            
+            <button type="submit">Update करें</button>
+        </form>
+        <a href="/">⬅️ वापस होमपेज पर जाएं</a>
+    </div>
+
+</body>
+</html>
