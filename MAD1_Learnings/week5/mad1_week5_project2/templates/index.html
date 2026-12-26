@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IITM Student & Course Portal</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; }
+        .container { display: flex; gap: 20px; margin-bottom: 25px; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 1; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #0056b3; color: white; }
+        input, select, button { padding: 8px; margin: 5px 0; width: 95%; }
+        button { background: #0056b3; color: white; border: none; cursor: pointer; font-weight: bold; }
+        .badge { background: #e2e8f0; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin-right: 4px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎓 Student & Course Management Portal</h1>
+
+    <!-- Top Row: 3 Forms for Create & Many-to-Many Link -->
+    <div class="container">
+        <!-- Form 1: Add Student -->
+        <div class="card">
+            <h3>1. Add New Student</h3>
+            <form action="/add_student" method="POST">
+                <input type="text" name="name" placeholder="Student Full Name" required>
+                <input type="email" name="email" placeholder="Student Email" required>
+                <button type="submit">Create Student</button>
+            </form>
+        </div>
+
+        <!-- Form 2: Add Course -->
+        <div class="card">
+            <h3>2. Add New Course</h3>
+            <form action="/add_course" method="POST">
+                <input type="text" name="code" placeholder="Course Code (e.g. CS1001)" required>
+                <input type="text" name="title" placeholder="Course Title (e.g. MAD 1)" required>
+                <button type="submit">Create Course</button>
+            </form>
+        </div>
+
+        <!-- Form 3: Many-to-Many Enrollment -->
+        <div class="card">
+            <h3>3. Enroll Student in Course</h3>
+            <form action="/enroll" method="POST">
+                <select name="student_id" required>
+                    <option value="">-- Select Student --</option>
+                    {% for s in students %}
+                        <option value="{{ s.id }}">{{ s.name }}</option>
+                    {% endfor %}
+                </select>
+                <select name="course_id" required>
+                    <option value="">-- Select Course --</option>
+                    {% for c in courses %}
+                        <option value="{{ c.id }}">{{ c.code }} - {{ c.title }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Enroll Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Students Directory Table -->
+    <div class="card">
+        <h3>📋 Enrolled Students Directory</h3>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Enrolled Courses (Many-to-Many)</th>
+                <th>Tasks (One-to-Many)</th>
+            </tr>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.email }}</td>
+                <td>
+                    {% for c in s.courses %}
+                        <span class="badge">{{ c.code }}</span>
+                    {% else %}
+                        <small>No courses yet</small>
+                    {% endfor %}
+                </td>
+                <td>
+                    <a href="/student/{{ s.id }}">Manage Tasks ({{ s.tasks|length }}) ➡️</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- API Link -->
+    <div class="card" style="margin-top: 20px;">
+        <h3>🔌 Developer REST API</h3>
+        <p>View raw JSON response from the database: <a href="/api/students" target="_blank">/api/students</a></p>
+    </div>
+
+</body>
+</html>

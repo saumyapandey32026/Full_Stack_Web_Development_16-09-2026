@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Task</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; background: #f4f6f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; max-width: 400px; }
+        input, select, button { display: block; width: 95%; padding: 8px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>✏️ Edit Task</h2>
+        <!-- backref='student' ki madad se yahan {{ task.student.name }} bhi dikha pa rahe hain! -->
+        <p>Student: <b>{{ task.student.name }}</b></p>
+
+        <form action="/task/{{ task.id }}/update" method="POST">
+            <label>Task Title:</label>
+            <input type="text" name="title" value="{{ task.title }}" required>
+
+            <label>Status:</label>
+            <select name="status">
+                <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+
+            <button type="submit">Save Changes</button>
+        </form>
+        <a href="/student/{{ task.student_id }}">Cancel</a>
+    </div>
+
+</body>
+</html>
